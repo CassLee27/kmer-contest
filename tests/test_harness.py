@@ -42,7 +42,7 @@ class HarnessTests(unittest.TestCase):
         return path, report
 
     def test_success_metrics_outputs_and_leaderboard(self):
-        # Precomputed fixture outputs keep the tests independent of the oracle algorithm.
+        # Precomputed fixture outputs keep the tests independent of the reference checker.
         from harness.benchmark import cases
         expected = {
             "empty": {}, "short": {}, "whole": {"ACGT": 1},

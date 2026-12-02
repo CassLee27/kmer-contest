@@ -39,7 +39,7 @@ def cases(size, seed):
 
 
 def reference(text, k):
-    # Instructor oracle; never imported by the student CLI or timed.
+    # Reference checker; never imported by the student CLI or timed.
     return dict(Counter(text[i:i + k] for i in range(len(text) - k + 1)))
 
 
@@ -189,7 +189,7 @@ def benchmark(submission, participant, machine_id, output, size=100000,
                     actual = parse_output(stdout, k)
                     sample["correct"] = actual == expected
                     if not sample["correct"]:
-                        sample.update(status="incorrect", error="counts differ from instructor oracle")
+                        sample.update(status="incorrect", error="counts differ from reference checker")
                 except (ValueError, UnicodeError) as exc:
                     sample.update(status="invalid_output", error=str(exc))
             sample["stdout_sha256"] = digest(stdout.read_bytes())

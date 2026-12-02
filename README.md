@@ -30,7 +30,7 @@ count_kmers("AC", 3)    # {}
 Count forward strands as written; do not merge reverse complements. Do not
 print from your counting function. Empty input returns `{}`. Use one process
 and one computational thread. The starter uses only Python's standard library;
-contest submissions must do the same. Do not use the instructor oracle or
+contest submissions must do the same. Do not use the reference checker or
 precomputed answers as your implementation.
 
 Run your tool:
@@ -82,7 +82,7 @@ large enough that counting work exceeds interpreter startup overhead.
 Each trial runs in a fresh process. The suite includes empty and short strings,
 k=1, k equal to the input length, overlap and final-window cases, plus seeded
 random, repetitive, and periodic performance inputs (k=9). A separate instructor
-oracle compares the entire returned dictionary, outside the timed process.
+reference checker compares the entire returned dictionary, outside the timed process.
 Input generation and correctness checking are excluded from measurements.
 
 | Measurement | Definition |
