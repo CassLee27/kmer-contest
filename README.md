@@ -16,6 +16,11 @@ python -m pip install -e .
 
 ## Implement your counter
 
+Your initial implementation should use algorithms and data structures you've
+learned in CSC 258. You may subsequently experiment with Python's built-in
+functions, alternative representations, and other optimizations, but you should
+be able to explain and evaluate your implementation choices.
+
 Implement `count_kmers(text, k)` in `src/kmer_tool/counter.py`. Add any helper
 modules you need under `src/`. Keep `src/kmer_tool/__main__.py` unchanged.
 The starter raises `NotImplementedError` until you implement the function.
