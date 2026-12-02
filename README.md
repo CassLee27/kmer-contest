@@ -58,6 +58,25 @@ The fixed CLI reads the file, removes whitespace, validates it, invokes your
 function, and writes one JSON object to stdout. Dictionary order does not matter.
 Diagnostics and tracebacks go to stderr.
 
+## Plot a frequency spectrum
+
+Save your counter's output, then pass it to the included plotting script:
+
+```sh
+python -m pip install -e ".[plot]"
+python -m kmer_tool --input data/Vibrio_cholerae.txt --k 9 > counts.json
+python tools/plot_spectrum.py counts.json --output spectrum.png
+```
+
+The script creates `spectrum.png` and `spectrum.csv`. The x-axis is the number
+of occurrences; the y-axis is how many **distinct** k-mers have that count.
+Only observed multiplicities are plotted. Add `--log-y` or `--log-x` for log
+scales, or use an `.svg` or `.pdf` output filename. Empty counts produce an
+empty plot labeled “No observed k-mers.”
+
+Matplotlib is optional and used only for visualization, outside the contest
+measurements. Your counting implementation still uses only the standard library.
+
 ## Provide your submission
 
 Commit and push your implementation and any helper modules under `src/` to your

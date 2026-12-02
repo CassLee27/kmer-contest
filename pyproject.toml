@@ -8,5 +8,8 @@ version = "0.1.0"
 description = "Student k-mer counter interface and instructor benchmark harness"
 requires-python = ">=3.10"
 
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
