@@ -35,8 +35,18 @@ and one computational thread. The starter uses only Python's standard library;
 contest submissions must do the same. Do not use the reference checker or
 precomputed answers as your implementation.
 
-## Try your tool
+## Test on a genome
 
+Open [test-your-counter.ipynb](test-your-counter.ipynb) in Jupyter or VS Code
+with your project’s Python environment. It runs small examples, then calls your
+counter on `data/Vibrio_cholerae.txt`. Change the genome filename, k-mer length,
+and sequence length in the notebook to try other experiments. Additional `.txt`
+genomes placed in `data/` are listed automatically.
+
+For Jupyter, install it in your activated environment with
+`python -m pip install notebook`, then run `python -m notebook`.
+
+## Try your tool from the command line
 
 ```sh
 printf 'ACGTACGT\n' > /tmp/dna.txt
