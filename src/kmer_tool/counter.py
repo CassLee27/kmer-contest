@@ -11,14 +11,9 @@ def count_kmers(text: str, k: int) -> dict[str, int]:
     for i in range(len(text) - k + 1):
         pattern = text[i:i+k]
 
-        try:
-            freqDic[pattern] += 1
-        except KeyError:
+        if pattern not in freqDic:
             freqDic[pattern] = 1
-
-        # if pattern not in freqDic:
-        #     freqDic[pattern] = 1
-        # else:
-        #     freqDic[pattern] += 1
+        else:
+            freqDic[pattern] += 1
     
     return freqDic
