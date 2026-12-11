@@ -43,6 +43,11 @@ def main():
     # You probably don't want to print them! Think about what we want to do with these counts.
     print(counts)
 
+    # write to gzip file
+    # with gzip.open("out.txt", "wt") as out_file:
+    #     for k in counts:
+    #         out_file.write(f"{k}: {counts[k]}\n")
+
 
 if __name__ == "__main__":
     main()
