@@ -11,7 +11,7 @@ import re
 def main():
     parser = argparse.ArgumentParser(description="Count overlapping DNA k-mers")
     parser.add_argument("--input", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--k", required=True, type=int)
     args = parser.parse_args()
     if args.k < 1:
@@ -59,7 +59,11 @@ def main():
     #print(counts)
 
     # write counts to file
-    with open(args.output, "wt") as out_file:
+    if args.output:
+        out_name = args.output
+    else:
+        out_name = "out.txt"
+    with open(out_name, "wt") as out_file:
         for k in counts:
             out_file.write(f"{k}: {counts[k]}\n")
 
