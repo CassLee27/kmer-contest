@@ -35,7 +35,16 @@ def main():
 
             print(f"ID: {header[1:]} | Length: {len(seq)}")
 
-            counts += count_kmers(seq, args.k)
+            # update dictionary
+                # might be slightly more efficient to pass the old dictionary to the kmer counter and add to that counter as it goes
+            new_counts = count_kmers(seq, args.k)
+            for k in new_counts:
+                if k in counts:
+                    counts[k] += new_counts[k]
+                else:
+                    counts[k] = new_counts[k]
+
+            #counts += count_kmers(seq, args.k)
 
             # read the next line
             header = handle.readline().strip()
