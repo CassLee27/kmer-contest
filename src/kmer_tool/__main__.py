@@ -5,11 +5,13 @@ from pathlib import Path
 import gzip
 
 from .counter import count_kmers
+import re
 
 
 def main():
     parser = argparse.ArgumentParser(description="Count overlapping DNA k-mers")
     parser.add_argument("--input", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--k", required=True, type=int)
     args = parser.parse_args()
     if args.k < 1:
@@ -35,14 +37,18 @@ def main():
 
             print(f"ID: {header[1:]} | Length: {len(seq)}")
 
+            # process the sequence to remove Ns
+            seqs = re.split("N+",seq)
+
             # update dictionary
-                # might be slightly more efficient to pass the old dictionary to the kmer counter and add to that counter as it goes
-            new_counts = count_kmers(seq, args.k)
-            for k in new_counts:
-                if k in counts:
-                    counts[k] += new_counts[k]
-                else:
-                    counts[k] = new_counts[k]
+                # TODO might be more efficient to pass the old dictionary to the kmer counter and add to that counter as it goes
+            for s in seqs:
+                new_counts = count_kmers(s, args.k)
+                for k in new_counts:
+                    if k in counts:
+                        counts[k] += new_counts[k]
+                    else:
+                        counts[k] = new_counts[k]
 
             #counts += count_kmers(seq, args.k)
 
@@ -50,12 +56,12 @@ def main():
             header = handle.readline().strip()
 
     # You probably don't want to print them! Think about what we want to do with these counts.
-    print(counts)
+    #print(counts)
 
     # write to gzip file
-    # with gzip.open("out.txt", "wt") as out_file:
-    #     for k in counts:
-    #         out_file.write(f"{k}: {counts[k]}\n")
+    with gzip.open(args.output, "wt") as out_file:
+        for k in counts:
+            out_file.write(f"{k}: {counts[k]}\n")
 
 
 if __name__ == "__main__":
