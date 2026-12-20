@@ -5,6 +5,7 @@ from pathlib import Path
 import gzip
 
 from .counter import count_kmers
+from .bloom_filter import bloom_filter
 import re
 
 
@@ -18,6 +19,7 @@ def main():
         parser.error("k must be positive")
 
     counts = {} # if you are using direct addressing, you'll want to change this to a list
+    filter = None
     # Read fastq
     with gzip.open(args.input, "rt") as handle:
         # Read first line
@@ -43,12 +45,13 @@ def main():
             # update dictionary
                 # TODO might be more efficient to pass the old dictionary to the kmer counter and add to that counter as it goes
             for s in seqs:
-                new_counts = count_kmers(s, args.k)
-                for k in new_counts:
-                    if k in counts:
-                        counts[k] += new_counts[k]
-                    else:
-                        counts[k] = new_counts[k]
+                filter, counts = count_kmers(s, args.k, filter, counts)
+                # new_counts = count_kmers(s, args.k)
+                # for k in new_counts:
+                #     if k in counts:
+                #         counts[k] += new_counts[k]
+                #     else:
+                #         counts[k] = new_counts[k]
 
             #counts += count_kmers(seq, args.k)
 

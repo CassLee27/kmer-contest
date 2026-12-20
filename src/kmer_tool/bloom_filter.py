@@ -33,6 +33,12 @@ class bloom_filter:
     #         indices[i] = mmh3.hash(val, self.seeds[i])
     #     return indices
 
+    def copy(self):
+        new = bloom_filter(self.m, self.n)
+        new.filter = self.filter.copy()
+        new.seeds = self.seeds.copy()
+        return new
+
     # add a value to the bloom filter
     def add(self, val :str):
         # don't hash an empty str
