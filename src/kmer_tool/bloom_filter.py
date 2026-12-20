@@ -51,6 +51,7 @@ class bloom_filter:
             #print(f"hash {i}: {mmh3.hash(val, self.seeds[i], signed=False)}")
             #print(f"hash smaller {i}: {mmh3.hash(val, self.seeds[i], signed=False) % self.m}")
             #print(mmh3.hash(val))
+            #self.filter[i] = self.filter[i] | (1 << (1 % self.m))
             self.filter[i] = self.filter[i] | (1 << (mmh3.hash(val, self.seeds[i], signed=False) % self.m))
         #print(f"filter: {self.filter}")
 
@@ -59,6 +60,7 @@ class bloom_filter:
     def inFilter(self, val):
         # check that the spot for each hash is true
         for i in range(self.n):
+            #if not self.filter[i] & (1 << (1 % self.m)):
             if not self.filter[i] & (1 << (mmh3.hash(val, self.seeds[i], signed=False) % self.m)):
                 #print("not in")
                 return False

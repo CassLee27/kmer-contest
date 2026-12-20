@@ -11,6 +11,19 @@ def count_kmers(text: str, k: int, filter=None, count_dict=None) -> tuple[bloom_
     Reverse complements are counted separately.
     """
 
-    #return base_kmer_counter(text, k) # counts all k-mers, including unique k-mers
+    # return base_kmer_counter(text, k) # counts all k-mers, including unique k-mers
+
+    # c = base_kmer_counter(text, k)
+    # unique_counts = dict()
+
+    # for key in c:
+    #     if c[key] == 1:
+    #         unique_counts[key] = 1
+
+    # print(unique_counts)
+    # print(f"len: {len(unique_counts)}")
+
+    #return c
+
 
     return prob_kmer_counter(text,k,filter,count_dict)

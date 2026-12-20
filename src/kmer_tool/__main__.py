@@ -60,12 +60,10 @@ def main():
 
     # further prune so only unique kmers remain 
         # (remove kmers added due to false positive in Bloom filter)
-    unique_counts = counts.copy()
-    for t in counts:
+    #unique_counts = counts.copy()
+    for t in list(counts.keys()):
         if counts[t] <= 1:
-            unique_counts.pop(t)
-        # TODO probably a more efficient way to do this...
-    counts = unique_counts
+            counts.pop(t)
 
     # You probably don't want to print them! Think about what we want to do with these counts.
     #print(counts)
