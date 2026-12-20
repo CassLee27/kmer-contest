@@ -1,3 +1,4 @@
+# may have to install mmh3 using command "pip install mmh3" to get hashing to work
 import mmh3
 import random
 

@@ -1,6 +1,5 @@
 #TODO better docs
 
-from .base_counter import base_kmer_counter
 from .bloom_filter import bloom_filter
 
 def prob_kmer_counter(text: str, k: int, old_filter, old_count_dict) -> tuple[bloom_filter, dict[str, int]]:
@@ -45,11 +44,11 @@ def prob_kmer_counter(text: str, k: int, old_filter, old_count_dict) -> tuple[bl
         if pattern in counts:
             counts[pattern] += 1
 
-    unique_counts = counts.copy()
-    for t in counts:
-        if counts[t] <= 1:
-            unique_counts.pop(t)
-    # TODO probably a more efficient way to do this...
+    # unique_counts = counts.copy()
+    # for t in counts:
+    #     if counts[t] <= 1:
+    #         unique_counts.pop(t)
+    #TODO probably a more efficient way to do this...
     
     return (filter, counts)
 
