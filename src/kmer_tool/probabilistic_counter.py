@@ -25,20 +25,22 @@ def prob_kmer_counter(text: str, k: int, old_filter, old_count_dict) -> tuple[bl
     if old_filter:
         filter = old_filter
     else:
-        filter = bloom_filter(60000, 3)
+        filter = bloom_filter(120000, 3)
         #filter = bloom_filter(29121748, 3)
         # following, 
         # bloom filter has 4x as many bits as expected num kmers
             # based on the vibrio genome, ~18.3% of 9mers appear in genome
             # there are l-k+1 kmers in a length l genome so because k is so much smaller than l we can approximate that as l
-                # l * 0.18 = 22,574,041,892 * 0.18 = 4,063,327,540 for the whole genome
-                # but the longest sequence we use is 10,000,000 --> 1,800,000
-                # the shortest sequence is 1,000 --> 180
+                # each read is 200bp on average
+                # l * 0.18 = 22,574,041,892 * 200bp * 0.18 = 812,665,508,000 for the whole genome
+                # but the longest number of reads we use is 10,000,000 --> 1,800,000 --> 360,000,000
+                # the shortest number of reads is 1,000 --> 180 --> 36,000
                 # while it would be much better to have the count of bps for the actual file or estimate it from the file size for each benchmark, that's currently too much work so that's an extension and I'm going to just choose a middle value lol
             # and using 3 hash functions based on Melsted and Pritchard (2011)
                 # num h fx should be around (size of bloom filter)/(num kmers) * ln2
-            # so actually alphabets are multiples of 6 not 18
+            # so actually alphabets are multiples of 12 not 36
             # this hash function is also noticeably slower with a larger alphabet (which really should probably not be the case)
+            # so I chose an intermediate size
 
 
         # DELETE --
