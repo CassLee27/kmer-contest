@@ -25,8 +25,7 @@ def prob_kmer_counter(text: str, k: int, old_filter, old_count_dict) -> tuple[bl
     if old_filter:
         filter = old_filter
     else:
-        filter = bloom_filter(120000, 3)
-        #filter = bloom_filter(29121748, 3)
+        filter = bloom_filter(60000, 3)
         # following, 
         # bloom filter has 4x as many bits as expected num kmers
             # based on the vibrio genome, ~18.3% of 9mers appear in genome
