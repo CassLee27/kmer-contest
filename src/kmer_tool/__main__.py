@@ -42,31 +42,18 @@ def main():
             # process the sequence to remove Ns
             seqs = re.split("N+",seq)
 
-            # update dictionary
-                # TODO might be more efficient to pass the old dictionary to the kmer counter and add to that counter as it goes
+            # for every sequence, get updated Bloom filter and count dictionary using counter
             for s in seqs:
                 filter, counts = count_kmers(s, args.k, filter, counts)
-                # new_counts = count_kmers(s, args.k)
-                # for k in new_counts:
-                #     if k in counts:
-                #         counts[k] += new_counts[k]
-                #     else:
-                #         counts[k] = new_counts[k]
-
-            #counts += count_kmers(seq, args.k)
 
             # read the next line
             header = handle.readline().strip()
 
     # further prune so only unique kmers remain 
         # (remove kmers added due to false positive in Bloom filter)
-    #unique_counts = counts.copy()
     for t in list(counts.keys()):
         if counts[t] <= 1:
             counts.pop(t)
-
-    # You probably don't want to print them! Think about what we want to do with these counts.
-    #print(counts)
 
     # write counts to file
     if args.output:
